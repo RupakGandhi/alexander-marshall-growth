@@ -97,7 +97,7 @@ Complete role-specific user guides and a full technical developer guide are in *
 - **Cloudflare Pages**: live at https://alexander-marshall-growth.pages.dev — deployed from `main`.
 - **Production D1** (`alexander-marshall-growth-production`, id `7ad58a8f-621b-41e8-aa9a-dc27069eb039`): all 4 migrations applied, all 4 seeds loaded — **including the v2 PD seed (120 lesson‑plan modules)**.
 - **GitHub**: https://github.com/RupakGandhi/alexander-marshall-growth (synced with deploy).
-- **Default password for seeded accounts**: `Alexander2026!` (forced change on first login).
+- Obtain the initial password privately from the administrator.
 - **Built for**: Dr. Rupak Gandhi / OptimizED Strategic Solutions.
 
 No additional setup steps are required before the district can log in and begin using the platform.
@@ -225,7 +225,7 @@ All deterministic — **no runtime AI, no external APIs**. Super‑admin can edi
 - Alexander Public Schools district record (address, phone, active school year 2025–2026)
 - Alexander Elementary School (PK‑5) + Alexander Junior/Senior High School (6‑12)
 - Real staff from public directory: Supt. Leslie Bieber, 6‑12 Principal Shannon Faller, Elementary Principal Aaron Allard, Counselor/Coach Jacki Hansel, and 7 elementary teachers
-- Default password for every seeded account: **`Alexander2026!`** (forces change on first login)
+- Obtain the initial password privately from the administrator.
 - Assignments pre‑linked: all seeded teachers → Aaron Allard (appraiser) + Jacki Hansel (coach)
 
 ### PWA
@@ -370,18 +370,18 @@ All deterministic — **no runtime AI, no external APIs**. Super‑admin can edi
 **Seeds** (all idempotent `INSERT OR IGNORE` / `INSERT OR REPLACE`):
 - `seed/001_district_and_framework.sql` — district, schools, Marshall framework + descriptors
 - `seed/002_pedagogy_library.sql` — 240 pedagogy cells
-- `seed/003_alexander_staff.sql` — real APS staff + assignments, default password `Alexander2026!`
+- `seed/003_alexander_staff.sql` — staff roster and assignments; the seed command supplies the password hash.
 - `seed/004_pd_modules.sql` — **120 PD modules** (60 indicators × 2 growth levels), deterministic, research‑based
 
 ## User Guide
 
 ### First login (any role)
 1. Open the site → `/login`
-2. Sign in with your district email and the default password `Alexander2026!`
+2. Sign in with your district email and the password provided privately
 3. You'll be redirected to `/profile?first=1` and required to set a new password
 4. After saving the new password, you'll land on your role home
 
-### Seeded accounts (password `Alexander2026!` — all require change on first login)
+### Seeded accounts
 - Super Admin — `admin@alexanderschoolnd.us`
 - Superintendent — `leslie.bieber@k12.nd.us`
 - 6‑12 Principal / Appraiser — `shannon.faller@k12.nd.us`
@@ -455,11 +455,14 @@ Every signed‑in account gets a built‑in, zero‑install tour that highlights
 - Keyboard shortcuts: `→` Next, `←` Back, `Esc` close
 - Implementation: `src/lib/tour.ts` (role → steps) + `public/static/tour.js` (engine) + tour CSS in `public/static/styles.css`. No third‑party tour libraries — fully self‑hosted.
 
+Account creation, CSV import, and quick reset accept an explicit password. To allow blank password fields to use a district starter, configure the optional Worker secret `DISTRICT_INITIAL_PASSWORD` privately.
+
 ### Local development
 ```bash
 cd /home/user/webapp
 npm run build                   # builds dist/
 npm run db:migrate:local        # applies schema to local D1
+# Set APS_SEED_PASSWORD privately in the environment before seeding.
 npm run db:seed:local           # seeds district, framework, pedagogy, staff
 pm2 start ecosystem.config.cjs  # serves at http://localhost:3000
 ```
@@ -471,6 +474,7 @@ npx wrangler d1 create webapp-production
 # 2. Copy database_id into wrangler.jsonc
 # 3. Apply migrations and seeds to production D1
 npx wrangler d1 migrations apply webapp-production
+# Set APS_SEED_PASSWORD privately in the environment before seeding.
 npm run db:seed:prod
 # 4. Create Pages project and deploy
 npx wrangler pages project create <project-name> --production-branch main --compatibility-date 2026-04-13
@@ -489,7 +493,7 @@ npx wrangler pages deploy dist --project-name <project-name>
 
 All of the following are complete and deployed; this checklist is for your own walkthrough before go‑live.
 
-1. Log into https://alexander-marshall-growth.pages.dev as super admin (`admin@alexanderschoolnd.us` / `Alexander2026!`) and change the password.
+1. Log into https://alexander-marshall-growth.pages.dev as super admin (`admin@alexanderschoolnd.us`) and change the password.
 2. Reset every other seeded account to a fresh district‑chosen password from `/admin/users` (each user is still forced to change on first login).
 3. Import the rest of the APS staff via `/admin/users` → *Bulk Import*; link appraiser + coach assignments via `/admin/assignments`.
 4. From the principal's login, run a practice observation on a test teacher and publish it — verify the teacher receives an in‑app alert (and a push alert after they install the PWA).

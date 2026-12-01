@@ -7,7 +7,7 @@
 
 ## Login as you (Leslie)
 **Email:** leslie.bieber@k12.nd.us
-**First‑login password:** Alexander2026!
+**First‑login password:** Provided privately
 (You'll be prompted to set your own password on first login — the same first‑day experience your staff will have. Can be reset any time from **Profile → Change Password**, or text me.)
 
 ## The 60‑second story

@@ -87,8 +87,8 @@ Local E2E run confirmed every workflow:
 
 ### Production data — no password changes (rolled back)
 
-The test plan uses the **existing seeded district password
-`Alexander2026!`** that was already in place and already working for
+The test plan uses the **existing seeded district password**
+that was already in place and already working for
 Dr. Gandhi's agent.  An earlier draft of this changelog described a
 password reset to `demo1234` — that change was rolled back in full at
 Dr. Gandhi's request.  All six test accounts (`jil.stahosky`,

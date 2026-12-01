@@ -26,7 +26,7 @@ It's the same five-minute video we sent ahead of yesterday's meeting — five mi
 ## 2 · Your live access (use it on your phone, tablet, or laptop)
 
 🌐 **Site:** https://alexander-marshall-growth.pages.dev
-🔑 **Password for everyone below:** `Alexander2026!`
+🔑 **Password for everyone below:** the password provided privately
 
 | Who | Email | What they see |
 |---|---|---|

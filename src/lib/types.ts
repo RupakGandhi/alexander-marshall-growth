@@ -2,6 +2,7 @@
 export type Bindings = {
   DB: D1Database;
   SESSION_SECRET: string;
+  DISTRICT_INITIAL_PASSWORD?: string;
 };
 
 export type UserRole = 'super_admin' | 'superintendent' | 'appraiser' | 'coach' | 'teacher';

@@ -10,17 +10,17 @@ Everything you see already runs on your real school data: 2 principals, 1 coach,
 
 ## Your real logins (same as go‑live)
 
-Each account uses the standard starter password **`Alexander2026!`** and will **force you to set your own password on first login**. That's the exact first‑day experience your staff will have.
+Each account uses the standard password provided privately and will **force you to set your own password on first login**. That's the exact first‑day experience your staff will have.
 
 | Role | Email | First‑login password |
 |---|---|---|
-| **Superintendent (you)** | `leslie.bieber@k12.nd.us` | `Alexander2026!` |
-| **Super admin** | `admin@alexanderschoolnd.us` | `Alexander2026!` |
-| **Elementary Principal** | `aaron.allard@k12.nd.us` | `Alexander2026!` |
-| **6‑12 Principal** | `shannon.faller@k12.nd.us` | `Alexander2026!` |
-| **Instructional Coach** | `jacki.hansel@k12.nd.us` | `Alexander2026!` |
-| **Teacher (Art PK‑12)** | `jil.stahosky@k12.nd.us` | `Alexander2026!` |
-| **Teacher (PE PK‑12)** | `amy.gaida@k12.nd.us` | `Alexander2026!` |
+| **Superintendent (you)** | `leslie.bieber@k12.nd.us` | the password provided privately |
+| **Super admin** | `admin@alexanderschoolnd.us` | the password provided privately |
+| **Elementary Principal** | `aaron.allard@k12.nd.us` | the password provided privately |
+| **6‑12 Principal** | `shannon.faller@k12.nd.us` | the password provided privately |
+| **Instructional Coach** | `jacki.hansel@k12.nd.us` | the password provided privately |
+| **Teacher (Art PK‑12)** | `jil.stahosky@k12.nd.us` | the password provided privately |
+| **Teacher (PE PK‑12)** | `amy.gaida@k12.nd.us` | the password provided privately |
 
 > On first login the platform will ask you to pick a new password. Pick anything — you can always reset it later from **Profile → Change Password**, and I can reset any account for you in under a minute.
 
@@ -34,7 +34,7 @@ Follow this in order. It walks an observation from walkthrough → signed acknow
 
 ### Step 1 — Log in as the Elementary Principal (Aaron Allard)
 1. Open https://alexander-marshall-growth.pages.dev
-2. Email: `aaron.allard@k12.nd.us` / Password: `Alexander2026!`
+2. Email: `aaron.allard@k12.nd.us` / Password: the password provided privately
 3. Set a new password when prompted (write it down — this is Aaron's real account).
 4. You land on **/appraiser** — your teachers list.
 5. **Top‑right, click the Guided Tour pill.** A 6‑step tour highlights each part of the page. Close it when you're done and continue to step 2.
@@ -56,7 +56,7 @@ Follow this in order. It walks an observation from walkthrough → signed acknow
 
 ### Step 3 — See it from the teacher's side (Jil Stahosky)
 1. Click the profile icon top‑right → Log out.
-2. Log in as `jil.stahosky@k12.nd.us` / `Alexander2026!` (set her new password when prompted).
+2. Log in as `jil.stahosky@k12.nd.us` (set her new password when prompted).
 3. You land on her dashboard. Notice:
    - **Awaiting acknowledgement banner** at the top — yellow, calls out the observation she just got.
    - **Bell icon (top‑right)** — click it. There's an unread ping for the new observation.

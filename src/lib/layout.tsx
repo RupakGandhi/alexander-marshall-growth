@@ -96,7 +96,7 @@ export function Layout(props: { title: string; user: User | null; children: any;
       <body class="bg-aps-wheat min-h-screen font-sans text-slate-800 aps-body">
         {nav}
         {/* April 2026: dismissible sign-in banner that informs users they can
-            keep Alexander2026! for testing or change it any time from Profile.
+            keep their current password or change it any time from Profile.
             Rendered client-side so it doesn't require plumbing state through
             every route; remembered per-user in localStorage once dismissed. */}
         {user && (
@@ -115,9 +115,8 @@ export function Layout(props: { title: string; user: User | null; children: any;
       '<div class="p-3 rounded border border-sky-200 bg-sky-50 text-sky-900 text-sm flex flex-wrap items-start gap-3">' +
         '<i class="fas fa-circle-info mt-0.5"></i>' +
         '<div class="flex-1 min-w-[200px]">' +
-          "<strong>You're signed in.</strong> You can keep the current password " +
-          "(<code class=\\"bg-white border border-sky-200 rounded px-1 py-0.5 text-xs\\">Alexander2026!</code>) " +
-          'for testing, or change it any time from <a href="/profile" class="underline font-medium">Profile</a>.' +
+          "<strong>You're signed in.</strong> You can change your password " +
+          'any time from <a href="/profile" class="underline font-medium">Profile</a>.' +
         '</div>' +
         '<button type="button" id="aps-pwreminder-dismiss" class="text-xs text-sky-800 hover:text-sky-950 px-2 py-1 rounded hover:bg-sky-100" aria-label="Dismiss"><i class="fas fa-xmark mr-1"></i>Dismiss</button>' +
       '</div>';

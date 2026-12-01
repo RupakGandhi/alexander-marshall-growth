@@ -42,8 +42,8 @@ You can also do everything a Superintendent / Appraiser / Teacher can — your r
 
 ## Signing In (First Time)
 
-1. Your account is already created by the district. Your email is the address on file; your starting password is **`Alexander2026!`**.
-2. Open https://alexander-marshall-growth.pages.dev → enter your email and `Alexander2026!` → **Sign in**.
+1. Your account is already created by the district. Your email is the address on file; the district provides your starting password privately.
+2. Open https://alexander-marshall-growth.pages.dev → enter your email and the password provided privately → **Sign in**.
 3. On first login the site **forces you to change your password** before anything else. Pick something at least 8 characters long.
 4. After you save it, the **Guided Tour** auto-launches and walks you through every section. (You can replay it any time from the **Guided Tour** button in the top nav.)
 
@@ -74,7 +74,7 @@ This page is your "is everything healthy?" scan.
    - Title (optional) — e.g. *2nd Grade*, *Elementary Principal*, *Math Coach*
    - Phone (optional)
    - **Schools** — multi-select. The first one picked becomes their **primary school**; extras are additional memberships
-   - Password — leave blank to use the district default `Alexander2026!`; tick *Force password change* if you want them to change it on first login (on by default)
+   - Password — enter an initial password or use the privately configured district default.
 2. Click **Create user**. The user is added immediately.
 
 ### Edit a user
@@ -84,7 +84,7 @@ This page is your "is everything healthy?" scan.
 
 ### Reset a user's password
 1. Open the user's row.
-2. Click **Reset password**. Their password is set back to `Alexander2026!`, their `must_change_password` flag flips on, and **every active session** for that user is killed. They'll be forced to sign in fresh with the new password and change it.
+2. Enter a new password in **Reset password** and share it privately with the user.
 
 ### Deactivate a user
 1. Open the user's row.
@@ -222,7 +222,7 @@ Click the *Download template* link. You'll get `users_import_template.csv` with 
 | `title` | no | Free text |
 | `phone` | no | |
 | `school_names` | no | **Pipe-separated** list for multi-school users, e.g. `Alexander Elementary \| Alexander Jr/Sr High`. Single-school users just put one name. (Legacy column `school_name` still works.) |
-| `password` | no | Blank → default `Alexander2026!` + force change |
+| `password` | For new accounts unless a district default is configured | Enter the initial password privately. Existing account passwords are preserved on import. |
 | `active` | no | `0` to deactivate, blank/`1` for active |
 
 ### Step 2 — Fill it out in Excel / Google Sheets

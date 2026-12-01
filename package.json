@@ -8,8 +8,8 @@
     "deploy": "npm run build && wrangler pages deploy dist",
     "db:migrate:local": "wrangler d1 migrations apply webapp-production --local",
     "db:migrate:prod": "wrangler d1 migrations apply webapp-production",
-    "db:seed:local": "wrangler d1 execute webapp-production --local --file=./seed/001_district_and_framework.sql && wrangler d1 execute webapp-production --local --file=./seed/002_pedagogy_library.sql && wrangler d1 execute webapp-production --local --file=./seed/003_alexander_staff.sql",
-    "db:seed:prod": "wrangler d1 execute webapp-production --file=./seed/001_district_and_framework.sql && wrangler d1 execute webapp-production --file=./seed/002_pedagogy_library.sql && wrangler d1 execute webapp-production --file=./seed/003_alexander_staff.sql",
+    "db:seed:local": "wrangler d1 execute DB --local --file=./seed/001_district_and_framework.sql && wrangler d1 execute DB --local --file=./seed/002_pedagogy_library.sql && node scripts/seed-staff.mjs local",
+    "db:seed:prod": "wrangler d1 execute DB --remote --file=./seed/001_district_and_framework.sql && wrangler d1 execute DB --remote --file=./seed/002_pedagogy_library.sql && node scripts/seed-staff.mjs prod",
     "db:reset:local": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed:local",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },

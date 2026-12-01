@@ -24,7 +24,7 @@ It shows the full loop in five minutes: observation → automated grows/glows �
 ## 2 · Log in and click around
 
 **Site:** https://alexander-marshall-growth.pages.dev
-**Password (everyone):** `Alexander2026!`
+**Password (everyone):** the password provided privately
 
 | Sign in as… | Email | What you'll see |
 |---|---|---|

@@ -16,7 +16,7 @@ Have it pinned in a clean Chrome window. Use **Incognito** if you want to demons
 
 ---
 
-## 🔐 Accounts (every password is `Alexander2026!`)
+## 🔐 Accounts
 
 | # | Role | Email | Use it to show… |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Have it pinned in a clean Chrome window. Use **Incognito** if you want to demons
 | 5 | **Coach** | `jacki.hansel@k12.nd.us` | PD review queue, deliverable rubric scoring |
 | 6 | **Teacher (5th Grade)** | `pamela.albright@k12.nd.us` | Receiving end — sees feedback, walks the PD pathway |
 
-> **No forced password change.** They can keep `Alexander2026!` for testing or change it anytime from Profile (top-right). On first sign-in a blue banner reminds them they have that choice.
+> **No forced password change.** They can keep the password provided privately for testing or change it anytime from Profile (top-right). On first sign-in a blue banner reminds them they have that choice.
 
 ---
 
@@ -39,7 +39,7 @@ Have it pinned in a clean Chrome window. Use **Incognito** if you want to demons
 ---
 
 ### **STEP 1 — The Principal's Lens (12 minutes — biggest section, this is the magic)**
-Sign in as **`aaron.allard@k12.nd.us` / `Alexander2026!`**
+Sign in as **`aaron.allard@k12.nd.us`**
 
 #### 1A. The principal's home (1 min)
 - **Land on `/appraiser`.** Point at the teacher list (his caseload).
@@ -87,7 +87,7 @@ Sign in as **`aaron.allard@k12.nd.us` / `Alexander2026!`**
 ---
 
 ### **STEP 2 — The Teacher's Lens (5 minutes)**
-Open Incognito → sign in as **`pamela.albright@k12.nd.us` / `Alexander2026!`**
+Open Incognito → sign in as **`pamela.albright@k12.nd.us`**
 
 #### 2A. Teacher dashboard (1 min)
 - **HIGHLIGHT:** *"This is what Pamela sees. One published observation. Three PD modules opened automatically based on her scores. No filing cabinet. No 'where's that PDF Aaron sent me'."*
@@ -109,7 +109,7 @@ Open Incognito → sign in as **`pamela.albright@k12.nd.us` / `Alexander2026!`**
 ---
 
 ### **STEP 3 — The Coach's Lens (3 minutes)**
-Sign in as **`jacki.hansel@k12.nd.us` / `Alexander2026!`**
+Sign in as **`jacki.hansel@k12.nd.us`**
 
 #### 3A. PD Review Queue (2 min)
 - Land on `/coach`. Click **PD Review Queue**.
@@ -127,7 +127,7 @@ Sign in as **`jacki.hansel@k12.nd.us` / `Alexander2026!`**
 ---
 
 ### **STEP 4 — The Superintendent's Lens (3 minutes)**
-Sign in as **`leslie.bieber@k12.nd.us` / `Alexander2026!`**
+Sign in as **`leslie.bieber@k12.nd.us`**
 
 #### 4A. District dashboard (1.5 min)
 - Land on `/superintendent`. Show the at-a-glance counts: observations by status, PD enrollments by phase, teachers by domain trend.
@@ -142,7 +142,7 @@ Sign in as **`leslie.bieber@k12.nd.us` / `Alexander2026!`**
 ---
 
 ### **STEP 5 — The Super Admin's Lens (2 minutes — quick mention only)**
-Sign in as **`admin@alexanderschoolnd.us` / `Alexander2026!`**
+Sign in as **`admin@alexanderschoolnd.us`**
 
 - **`/admin/users`** — add/remove staff, reset passwords (show the new full reset page).
 - **`/admin/pedagogy`** — every Marshall pedagogy cell is editable in the browser. *"Marshall's framework, your district's voice."*

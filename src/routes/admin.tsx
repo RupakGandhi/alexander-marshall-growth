@@ -86,7 +86,7 @@ app.post('/users/create', async (c) => {
   const title = String(body.title || '').trim() || null;
   const phone = String(body.phone || '').trim() || null;
   const schoolIds = parseMultiIds(body.school_ids);
-  const pw = String(body.password || 'Alexander2026!');
+  const pw = String(body.password || c.env.DISTRICT_INITIAL_PASSWORD || '');
   // June 3, 2026 — Fix 11 (completion): admin can now set classroom context
   // (subject_area / classroom_type / grade_band) directly when creating users.
   // These feed the context-aware auto-feedback generator (db.ts:teacherContextNote).
@@ -98,6 +98,7 @@ app.post('/users/create', async (c) => {
   // their role).  Default OFF so nothing turns on for anyone by accident.
   const canCoach = (role === 'teacher' && body.can_coach) ? 1 : 0;
   if (!email || !first || !last || !role) return c.redirect('/admin/users?msg=Missing+fields');
+  if (pw.length < 8) return c.redirect('/admin/users?msg=Supply+an+initial+password+of+at+least+8+characters');
   const hash = await hashPassword(pw);
   try {
     const res = await c.env.DB.prepare(
@@ -188,9 +189,7 @@ app.post('/users/:id/reset-password', async (c) => {
   const id = Number(c.req.param('id'));
   const body = await c.req.parseBody();
   const rawPw = String(body.password || '').trim();
-  // If no password is provided (blank), fall back to the district default so
-  // staff can always get back in with Alexander2026!
-  const pw = rawPw || 'Alexander2026!';
+  const pw = rawPw || c.env.DISTRICT_INITIAL_PASSWORD || '';
   const confirm = String(body.confirm_password || '').trim();
   // Only enforce match when a confirm field was submitted (standalone page).
   // The legacy inline form on /admin/users doesn't submit confirm — preserve
@@ -198,7 +197,7 @@ app.post('/users/:id/reset-password', async (c) => {
   if (confirm !== '' && confirm !== rawPw) {
     return c.redirect(`/admin/users/${id}/reset-password?err=` + encodeURIComponent('Passwords do not match'));
   }
-  if (rawPw && rawPw.length < 8) {
+  if (pw.length < 8) {
     return c.redirect(`/admin/users/${id}/reset-password?err=` + encodeURIComponent('Password must be at least 8 characters'));
   }
   const hash = await hashPassword(pw);
@@ -629,10 +628,10 @@ const USER_CSV_TEMPLATE_ROWS: string[][] = [
   // Sample rows so the admin can see exactly the expected format.
   // school_names accepts ONE school OR a pipe-separated list of schools.
   // The FIRST school becomes the "primary".
-  ['Jane','Doe','jane.doe@k12.nd.us','teacher','2nd Grade','701-828-3334','Alexander Elementary','Alexander2026!','yes'],
-  ['John','Smith','john.smith@k12.nd.us','teacher','Physical Education','701-828-3334','Alexander Elementary | Alexander Junior/Senior High','Alexander2026!','yes'],
-  ['Alex','Principal','alex.principal@k12.nd.us','appraiser','Principal (K-12)','701-828-3334','Alexander Elementary | Alexander Junior/Senior High','Alexander2026!','yes'],
-  ['Casey','Coach','casey.coach@k12.nd.us','coach','Instructional Coach','701-828-3334','Alexander Elementary | Alexander Junior/Senior High','Alexander2026!','yes'],
+  ['Jane','Doe','jane.doe@k12.nd.us','teacher','2nd Grade','701-828-3334','Alexander Elementary','','yes'],
+  ['John','Smith','john.smith@k12.nd.us','teacher','Physical Education','701-828-3334','Alexander Elementary | Alexander Junior/Senior High','','yes'],
+  ['Alex','Principal','alex.principal@k12.nd.us','appraiser','Principal (K-12)','701-828-3334','Alexander Elementary | Alexander Junior/Senior High','','yes'],
+  ['Casey','Coach','casey.coach@k12.nd.us','coach','Instructional Coach','701-828-3334','Alexander Elementary | Alexander Junior/Senior High','','yes'],
 ];
 
 app.get('/import/users/template', async (c) => {
@@ -698,7 +697,7 @@ app.post('/import/users', async (c) => {
     // Accept either singular (school_name) or plural (school_names) header, pipe-separated for multi.
     const schoolRaw = (r.school_names || r.school_name || '').trim();
     const schoolNames = schoolRaw.split('|').map((s: string) => s.trim()).filter(Boolean);
-    const password = (r.password || '').trim() || 'Alexander2026!';
+    const password = (r.password || '').trim() || c.env.DISTRICT_INITIAL_PASSWORD || '';
     const activeRaw = (r.active || 'yes').trim().toLowerCase();
     const active = ['yes','y','true','1','active'].includes(activeRaw) ? 1 : 0;
 
@@ -720,6 +719,10 @@ app.post('/import/users', async (c) => {
     }
     const primarySchoolId: number | null = resolvedSchoolIds[0] || null;
 
+    if (!existingMap.has(email) && password.length < 8) {
+      report.errors.push(`Line ${line}: supply an initial password of at least 8 characters for the new account.`);
+      report.skipped++; continue;
+    }
     if (dryRun) {
       if (existingMap.has(email)) report.updated++; else report.created++;
       continue;
@@ -1928,7 +1931,7 @@ function Stat({ label, value, icon }: any) {
 // /admin/users/:id/reset-password lands here (fixes the previous 500 error
 // that happened when a GET request hit a POST-only route). Includes the new
 // password UX: visibility toggle, match indicator, disable-submit-until-valid,
-// plus a one-click "Use Alexander2026!" button for fast previews.
+// plus a one-click option to generate a new password.
 function ResetPasswordPage({ user, target, msg, err }: any) {
   const fullName = [target.first_name, target.last_name].filter(Boolean).join(' ') || target.email;
   return (
@@ -1988,10 +1991,10 @@ function ResetPasswordPage({ user, target, msg, err }: any) {
               disabled>
               <i class="fas fa-save mr-1"></i>Save new password
             </button>
-            <button id="aps-pw-default" type="button"
+            <button id="aps-pw-generate" type="button"
               class="bg-amber-500 text-white px-3 py-2 rounded hover:bg-amber-600 text-sm"
-              title="Prefill both fields with the district default password Alexander2026!">
-              <i class="fas fa-wand-magic-sparkles mr-1"></i>Use Alexander2026!
+              title="Generate a unique password for this account">
+              <i class="fas fa-wand-magic-sparkles mr-1"></i>Generate password
             </button>
             <a href="/admin/users" class="text-sm text-slate-600 hover:underline">Cancel</a>
           </div>
@@ -2001,7 +2004,7 @@ function ResetPasswordPage({ user, target, msg, err }: any) {
       {/* Client-side UX:
           - Eye icons toggle visibility on each field independently.
           - Live match indicator + disable-until-valid on submit.
-          - "Use Alexander2026!" fills both fields and enables submit instantly. */}
+          - "Generate password" fills both fields and enables submit instantly. */}
       <script dangerouslySetInnerHTML={{ __html: `
         (function(){
           var pw   = document.getElementById('aps-pw');
@@ -2010,7 +2013,7 @@ function ResetPasswordPage({ user, target, msg, err }: any) {
           var eye2 = document.getElementById('aps-pw2-eye');
           var match= document.getElementById('aps-pw2-match');
           var btn  = document.getElementById('aps-pw-submit');
-          var dflt = document.getElementById('aps-pw-default');
+          var dflt = document.getElementById('aps-pw-generate');
           if (!pw || !pw2 || !btn) return;
           function toggle(input, btn){
             if (input.type === 'password') { input.type = 'text';  btn.innerHTML = '<i class="fas fa-eye-slash"></i>'; btn.setAttribute('aria-label','Hide password'); }
@@ -2032,8 +2035,8 @@ function ResetPasswordPage({ user, target, msg, err }: any) {
           pw.addEventListener('input', update);
           pw2.addEventListener('input', update);
           if (dflt) dflt.addEventListener('click', function(){
-            pw.value = 'Alexander2026!';
-            pw2.value = 'Alexander2026!';
+            pw.value = crypto.randomUUID();
+            pw2.value = pw.value;
             update();
             pw2.focus();
           });
@@ -2065,7 +2068,7 @@ function UsersPage({ user, rows, schools, q, roleFilter, msg }: any) {
           </select></label>
           <label>Title<input name="title" class="mt-1 w-full border border-slate-300 rounded px-2 py-1.5" /></label>
           <label>Phone<input name="phone" class="mt-1 w-full border border-slate-300 rounded px-2 py-1.5" /></label>
-          <label>Initial password<input name="password" placeholder="Default: Alexander2026!" class="mt-1 w-full border border-slate-300 rounded px-2 py-1.5" /></label>
+          <label>Initial password<input type="password" autocomplete="new-password" name="password" placeholder="Initial password" class="mt-1 w-full border border-slate-300 rounded px-2 py-1.5" /></label>
           <label class="md:col-span-2">Schools <span class="text-xs text-slate-500">(hold Ctrl/⌘ to pick more than one — first pick becomes the primary)</span>
             <select name="school_ids" multiple size={Math.min(6, Math.max(3, schools.length))} class="mt-1 w-full border border-slate-300 rounded px-2 py-1.5">
               {schools.map((s: any) => <option value={s.id}>{s.name}</option>)}
@@ -2229,7 +2232,7 @@ function UsersPage({ user, rows, schools, q, roleFilter, msg }: any) {
                     </form>
                     <div class="mt-2 flex flex-wrap items-center gap-2 bg-amber-50 p-2 rounded text-xs">
                       <form method="post" action={`/admin/users/${u.id}/reset-password`} class="flex items-center gap-2 flex-1">
-                        <input name="password" placeholder="New password (blank = Alexander2026!)" class="flex-1 border rounded px-1 py-1" />
+                        <input type="password" autocomplete="new-password" name="password" placeholder="New password" class="flex-1 border rounded px-1 py-1" />
                         <button class="bg-amber-600 text-white px-3 py-1 rounded text-xs" title="Quick reset from this row"><i class="fas fa-key mr-1"></i>Quick reset</button>
                       </form>
                       <a href={`/admin/users/${u.id}/reset-password`} class="text-xs text-aps-navy hover:underline" title="Open full reset page with confirm, eye-toggle, match indicator">
@@ -2680,7 +2683,7 @@ function ImportUsersPage({ user, msg, result, schools }: any) {
     <Layout title="Bulk import users" user={user} activeNav="admin-import">
       <div class="mb-4"><a href="/admin/users" class="text-sm text-aps-blue hover:underline"><i class="fas fa-arrow-left mr-1"></i>Back to users</a></div>
       <h1 class="font-display text-2xl text-aps-navy mb-1">Bulk import users</h1>
-      <p class="text-slate-600 text-sm mb-4">Add or update many teachers, principals, coaches, or administrators at once from a CSV file. Existing users (matched by email) are updated; new emails are created with a default password and forced to change it on first login.</p>
+      <p class="text-slate-600 text-sm mb-4">Add or update many teachers, principals, coaches, or administrators at once from a CSV file. Existing users (matched by email) are updated; new accounts use the supplied initial password or the privately configured district default.</p>
 
       {msg && <div class="mb-4 p-3 rounded bg-amber-50 border border-amber-200 text-amber-800 text-sm whitespace-pre-wrap">{msg}</div>}
       {result && <div class="mb-4 p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm whitespace-pre-wrap">{result}</div>}
@@ -2697,7 +2700,7 @@ function ImportUsersPage({ user, msg, result, schools }: any) {
             <li><code>title</code> — e.g. "2nd Grade", "Elementary Principal". Optional.</li>
             <li><code>phone</code> — optional.</li>
             <li><code>school_names</code> — ONE school name, OR a <strong>pipe-separated list</strong> for users who work at several buildings (e.g. <code>Alexander Elementary | Alexander Junior/Senior High</code>). Names must exactly match existing schools (case-insensitive). The first name in the list becomes the "primary" school. If blank or no match, user is created without a school assignment. Existing schools: {schools.length === 0 ? <em>(none defined yet)</em> : schools.map((s: any, i: number) => <span><code>{s.name}</code>{i < schools.length - 1 ? ', ' : ''}</span>)}. Legacy column name <code>school_name</code> is still accepted.</li>
-            <li><code>password</code> — optional initial password. If blank, defaults to <code>Alexander2026!</code>. User is always forced to change on first login.</li>
+            <li><code>password</code> — initial password for new accounts. Required unless the district has configured a private default.</li>
             <li><code>active</code> — <code>yes</code>/<code>no</code> (default <code>yes</code>).</li>
           </ul>
         </div>

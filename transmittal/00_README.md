@@ -22,7 +22,7 @@ This folder contains everything you need to preview the platform, evaluate the f
 
 ## Real staff logins (same as go‑live)
 
-All accounts use the starter password **`Alexander2026!`** and will **force a password change on first login**. This is the same first‑day experience your staff will have — no separate demo accounts. Every page has a **Guided Tour** button in the top‑right that walks you through what the page does; that's also what your staff will use on day one instead of a training binder.
+All accounts use the password provided privately and will **force a password change on first login**. This is the same first‑day experience your staff will have — no separate demo accounts. Every page has a **Guided Tour** button in the top‑right that walks you through what the page does; that's also what your staff will use on day one instead of a training binder.
 
 | Role | Email |
 |---|---|

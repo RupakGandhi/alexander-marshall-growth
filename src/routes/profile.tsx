@@ -166,9 +166,7 @@ function ProfilePage(props: { user: any; first?: boolean; err?: string; msg?: st
         <Card title="Change Password" icon="fas fa-key">
           <div class="p-3 mb-3 rounded bg-sky-50 border border-sky-200 text-sky-900 text-xs">
             <i class="fas fa-circle-info mr-1"></i>
-            Changing your password is <strong>optional</strong>. You can keep
-            the district default (<code class="bg-white border border-sky-200 rounded px-1 py-0.5">Alexander2026!</code>)
-            or pick your own below. The password eye icon lets you see what
+            Changing your password is <strong>optional</strong>. You can choose a new password below. The password eye icon lets you see what
             you've typed.
           </div>
           <form method="post" action="/profile/password" class="space-y-4" id="aps-profile-pw-form">

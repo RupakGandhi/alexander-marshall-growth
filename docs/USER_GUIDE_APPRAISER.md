@@ -48,7 +48,7 @@ You **cannot**:
 ## Signing In
 
 1. Open https://alexander-marshall-growth.pages.dev
-2. Use the email and starting password (`Alexander2026!`) your super admin provides.
+2. Use the email and starting password your super admin provides.
 3. On first login you'll be forced to change your password.
 4. The **Guided Tour** auto-launches and walks you through every feature (about 8 steps). Skip it any time with *Esc*, restart it any time from the **Guided Tour** button in the top nav.
 5. Your home is **My Teachers** (`/appraiser`).

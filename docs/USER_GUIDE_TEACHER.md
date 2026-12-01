@@ -37,7 +37,7 @@ The Marshall Growth Platform is where you'll see every formal and informal obser
 ## Signing In
 
 1. Open https://alexander-marshall-growth.pages.dev on any device.
-2. Your username is your school email. Your starting password is **`Alexander2026!`**.
+2. Your username is your school email. The district provides your starting password privately.
 3. On first login the site **forces you to change your password** before anything else. Pick something you'll remember but that no one else would guess.
 4. After that, the **Guided Tour** auto-launches — about 6 short steps showing you where everything is. You can skip it any time and re-open it from the **Guided Tour** button in the top navigation.
 5. Your home is **Dashboard** (`/teacher`).
@@ -317,7 +317,7 @@ The platform is a full **Progressive Web App** — install it on your phone for 
 Your principal probably hasn't published yet. Drafts are invisible to you. Give them a few days, or ask them directly.
 
 **Q: I forgot my password.**
-Ask your Super Admin (usually the district office) to reset it. Your password will be reset to `Alexander2026!` and you'll be forced to change it on your next login. All your other devices will be signed out automatically (for security).
+Ask your super administrator to reset your password and share the new one privately.
 
 **Q: I don't agree with a score. What do I do?**
 1. When you acknowledge, use the **response** field to document your disagreement — specific, professional, evidence-based.

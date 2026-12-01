@@ -384,7 +384,7 @@ admin.use('*', requireRole('super_admin'));
 
 When `users.must_change_password = 1`, all route middleware redirects the user to `/profile` (change-password card) until they set a new password. This runs for:
 
-1. Initial super_admin login (seeded with default "Alexander2026!").
+1. Initial super_admin login (using the privately supplied password).
 2. Any admin-triggered password reset.
 3. Newly-created users (admin sets temp password; user forced to rotate on first login).
 
@@ -1019,6 +1019,7 @@ npm install
 
 # Create local D1 database + run migrations + seed
 npm run db:migrate:local
+# Supply APS_SEED_PASSWORD privately in the environment.
 npm run db:seed:local
 
 # Build
@@ -1029,7 +1030,7 @@ pm2 start ecosystem.config.cjs
 
 # Visit
 open http://localhost:3000
-# Login: admin@alexanderschoolnd.us / Alexander2026!
+# Login: admin@alexanderschoolnd.us
 ```
 
 ### 19.3 Daily dev loop

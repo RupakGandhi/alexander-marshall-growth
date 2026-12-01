@@ -8,14 +8,14 @@
 ## Before you start (30 seconds)
 
 1. Open **https://alexander-marshall-growth.pages.dev** in any browser.
-2. Sign in with **your own email** (listed below) and the password **`Alexander2026!`**.
+2. Sign in with **your own email** (listed below) and the password provided privately.
 3. A blue banner will tell you that you can change your password anytime. **You don't have to.** Click **Dismiss** and keep going.
 
 | Your role | Your email | Password |
 |---|---|---|
-| Superintendent (Leslie) | `leslie.bieber@k12.nd.us` | `Alexander2026!` |
-| Elementary Principal (Aaron) | `aaron.allard@k12.nd.us` | `Alexander2026!` |
-| 6-12 Principal (Shannon) | `shannon.faller@k12.nd.us` | `Alexander2026!` |
+| Superintendent (Leslie) | `leslie.bieber@k12.nd.us` | the password provided privately |
+| Elementary Principal (Aaron) | `aaron.allard@k12.nd.us` | the password provided privately |
+| 6-12 Principal (Shannon) | `shannon.faller@k12.nd.us` | the password provided privately |
 
 > **Pro tip:** Open a **second window** in private/incognito mode so you can sign in as a teacher (`pamela.albright@k12.nd.us`) at the same time. You'll want to flip between the two perspectives.
 
@@ -134,7 +134,7 @@ When you find anything that:
 A: Yes — those are your district email addresses, but the platform is sandboxed. Nothing leaves the system, nothing emails anyone, no one outside Alexander has access.
 
 **Q: What if I forget my password?**
-A: Sign in as `admin@alexanderschoolnd.us` and use `/admin/users/<id>/reset-password`. Or just ask Rupak — one SQL command resets everyone back to `Alexander2026!`.
+A: Ask the district administrator to reset the affected account and provide a new password privately.
 
 **Q: Can I delete the demo data and start fresh?**
 A: Yes — text Rupak. One SQL command wipes test observations, scores, and PD progress while keeping all 33 staff, 60 indicators, and 120 modules intact. Takes 10 seconds.

@@ -31,7 +31,7 @@ app.post('/login', async (c) => {
   await logActivity(c.env.DB, u.id, 'user', u.id, 'login');
 
   // NOTE (April 2026): The forced-change flow was removed per the district's
-  // preview-testing feedback. Users can keep `Alexander2026!` for demos, or
+  // preview-testing feedback. Users can keep their current password for demos, or
   // change their password any time from Profile. If the DB still has the
   // legacy flag set, we clear it here instead of redirecting — so existing
   // sessions aren't bounced to /profile every sign-in.

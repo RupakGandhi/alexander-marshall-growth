@@ -46,7 +46,7 @@ As an **Instructional Coach** you:
 ## Signing In
 
 1. Open https://alexander-marshall-growth.pages.dev
-2. Use the email and starting password (`Alexander2026!`) your super admin provides.
+2. Use the email and starting password your super admin provides.
 3. On first login you're forced to change your password.
 4. Your home is **My Teachers** (`/coach`).
 5. The **Guided Tour** auto-launches on first sign-in (about 4 steps — the coach view is intentionally lean).

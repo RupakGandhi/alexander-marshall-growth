@@ -1962,8 +1962,7 @@ suite('Case 30 — admin can create teacher / coach / teacher+can_coach, and eac
   // We also exercise the UPDATE endpoint by flipping one user's
   // can_coach on/off and re-checking the tour changes with them.
   //
-  // Every user is created with password 'Alexander2026!' (the create
-  // handler's default).  We do NOT touch fixture users; Case 30 creates
+  // Each account in this case uses a test-run password.  We do NOT touch fixture users; Case 30 creates
   // its own throwaway accounts under a case30- email prefix.
 
   // Same payload extractor + anchor lists as Case 29.
@@ -1979,7 +1978,7 @@ suite('Case 30 — admin can create teacher / coach / teacher+can_coach, and eac
   }
   const TEACHER_ANCHORS = ['t-summary', 't-obs-list', 't-focus', 't-pd-home', 't-coaching-feedback'];
   const COACH_ANCHORS   = ['co-teachers', 'co-notes'];
-  const CREATE_PW = 'Alexander2026!';
+  const CREATE_PW = crypto.randomUUID();
 
   // Login helper for a user with the CREATE_PW default password (fixture
   // users use TestPass1!, so we can't reuse the Client class's built-in

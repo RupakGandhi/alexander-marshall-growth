@@ -41,7 +41,7 @@ This keeps you focused on the district story, not the paperwork.
 ## Signing In
 
 1. Open https://alexander-marshall-growth.pages.dev
-2. Use the email and starting password (`Alexander2026!`) your super admin provides.
+2. Use the email and starting password your super admin provides.
 3. On first login you're forced to set a new password.
 4. After that, the **Guided Tour** auto-launches and walks you through every section.
 5. Your home page is **District Overview** (`/superintendent`).
